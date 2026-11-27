@@ -1,0 +1,42 @@
+{
+ "title": "하루의 실험실 : 얼려 두고 덧붙이는 LoRA",
+ "number": "EP.02",
+ "series": "하루의 실험실 (조수 하루의 3차원 실험실)",
+ "about": [
+  "lab:method/lora",
+  "lab:method/full-fine-tuning",
+  "lab:concept/low-rank-matrix"
+ ],
+ "basedOn": [
+  "hu2021lora"
+ ],
+ "educationalLevel": "입문",
+ "creator": [
+  {
+   "name": "Reon Ahn",
+   "role": "author"
+  }
+ ],
+ "contributor": [
+  {
+   "name": "AI 보조 제작",
+   "role": "assistant"
+  }
+ ],
+ "date": "2026-11-28",
+ "version": "1.1",
+ "language": [
+  "ko"
+ ],
+ "license": "CC BY-NC 4.0",
+ "url": "https://adminmrobo.github.io/LoRA-fine-tuning-tutorial/",
+ "registry": "KG_00_registry 0.3",
+ "learningResourceType": "interactive explainer",
+ "seeAlso": "https://adminmrobo.github.io/ahnboat_lab_cover_status/ontology.html",
+ "domain": [
+  "dl",
+  "llm",
+  "math"
+ ],
+ "suggestedCitation": "Reon Ahn (2026). 하루의 실험실 : 얼려 두고 덧붙이는 LoRA. 하루의 실험실 (조수 하루의 3차원 실험실) EP.02, v1.1."
+}

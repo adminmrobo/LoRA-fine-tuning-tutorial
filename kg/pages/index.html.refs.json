@@ -1,0 +1,68 @@
+[
+ {
+  "id": "hu2021lora",
+  "type": "article",
+  "title": "LoRA: Low-Rank Adaptation of Large Language Models",
+  "author": [
+   {
+    "family": "Hu",
+    "given": "Edward J."
+   },
+   {
+    "family": "Shen",
+    "given": "Yelong"
+   },
+   {
+    "family": "Wallis",
+    "given": "Phillip"
+   },
+   {
+    "family": "Allen-Zhu",
+    "given": "Zeyuan"
+   },
+   {
+    "family": "Li",
+    "given": "Yuanzhi"
+   },
+   {
+    "family": "Wang",
+    "given": "Shean"
+   },
+   {
+    "family": "Wang",
+    "given": "Lu"
+   },
+   {
+    "family": "Chen",
+    "given": "Weizhu"
+   }
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     2021
+    ]
+   ]
+  },
+  "container-title": "arXiv",
+  "number": "arXiv:2106.09685",
+  "lab": {
+   "work": "lab:work/hu2021lora",
+   "role": "primary",
+   "supports": [
+    "lab:claim/hu2021-lora"
+   ],
+   "locs": [],
+   "verified": {
+    "title": true,
+    "author": true,
+    "year": true,
+    "container": true,
+    "pages": false,
+    "doi": false
+   },
+   "checkedBy": "페이지 출처 칸과 README에서 옮김 (외부 대조 안 함)",
+   "checkedSource": "page"
+  }
+ }
+]

@@ -1,0 +1,558 @@
+{
+ "version": "1.0",
+ "page": "LoRA-fine-tuning-tutorial",
+ "nodes": [
+  {
+   "id": "lab:method/lora",
+   "type": "Method",
+   "label": {
+    "ko": "LoRA",
+    "en": "LoRA (Low-Rank Adaptation)"
+   },
+   "anchor": "#stage",
+   "level": 3,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "domain": [
+    "dl",
+    "llm"
+   ],
+   "match": [],
+   "definition": {
+    "ko": "큰 가중치 W는 얼려 두고 얇은 행렬 B(128×r)와 A(r×256)만 학습해, 망에 W + B·A를 넣는 미세조정 방법. B·A를 빼면 처음 망으로 돌아간다."
+   },
+   "family": "language"
+  },
+  {
+   "id": "lab:method/full-fine-tuning",
+   "type": "Method",
+   "label": {
+    "ko": "전체 미세조정",
+    "en": "Full fine-tuning"
+   },
+   "anchor": "#stage",
+   "level": 2,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "domain": [
+    "dl",
+    "llm"
+   ],
+   "match": [],
+   "definition": {
+    "ko": "가중치 34,186개를 모두 다시 학습하는 방법. 학습 뒤 W의 73.5%가 바뀌었다."
+   },
+   "family": "language"
+  },
+  {
+   "id": "lab:concept/fine-tuning",
+   "type": "Concept",
+   "label": {
+    "ko": "미세조정",
+    "en": "Fine-tuning"
+   },
+   "anchor": "#stage",
+   "level": 2,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "domain": [
+    "dl",
+    "llm"
+   ],
+   "match": [],
+   "definition": {
+    "ko": "이미 학습한 망에 새 과제(뒤집은 숫자)를 더 가르치는 일."
+   },
+   "family": "language"
+  },
+  {
+   "id": "lab:concept/frozen-weights",
+   "type": "Concept",
+   "label": {
+    "ko": "얼린 가중치 W",
+    "en": "Frozen weights"
+   },
+   "anchor": "#stage",
+   "level": 2,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "domain": [
+    "dl",
+    "llm"
+   ],
+   "match": [],
+   "definition": {
+    "ko": "LoRA에서 학습하는 동안 바꾸지 않는 원래 가중치(128×256 = 32,768개)."
+   },
+   "family": "language"
+  },
+  {
+   "id": "lab:concept/low-rank-matrix",
+   "type": "Concept",
+   "label": {
+    "ko": "낮은 계수 행렬 B·A",
+    "en": "Low-rank update B·A"
+   },
+   "anchor": "#stage",
+   "level": 3,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "domain": [
+    "dl",
+    "llm",
+    "math"
+   ],
+   "match": [],
+   "definition": {
+    "ko": "두 얇은 행렬의 곱으로 만든 변화량. rank 4면 학습하는 가중치는 1,536개(W의 4.7%)."
+   },
+   "family": "math"
+  },
+  {
+   "id": "lab:concept/lora-rank",
+   "type": "Concept",
+   "label": {
+    "ko": "rank (r)",
+    "en": "Rank r"
+   },
+   "anchor": "#stage",
+   "level": 3,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "domain": [
+    "dl",
+    "llm"
+   ],
+   "match": [],
+   "definition": {
+    "ko": "B·A의 두께. rank 1·2·4·8·16에서 뒤집은 숫자 점수 62.2%·88.0%·91.8%·94.9%·96.2%."
+   },
+   "family": "language"
+  },
+  {
+   "id": "lab:concept/adapter-switch",
+   "type": "Concept",
+   "label": {
+    "ko": "어댑터 켬·끔 스위치",
+    "en": "Adapter on/off switch"
+   },
+   "anchor": "#stage",
+   "level": 3,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "domain": [
+    "dl",
+    "llm"
+   ],
+   "match": [],
+   "definition": {
+    "ko": "B·A를 빼면 바른 숫자 점수가 처음 망과 같은 97.1%로 돌아온다."
+   },
+   "family": "language"
+  },
+  {
+   "id": "lab:concept/catastrophic-forgetting",
+   "type": "Limitation",
+   "label": {
+    "ko": "예전 과제 잊기",
+    "en": "Forgetting the original task"
+   },
+   "anchor": "#stage",
+   "level": 3,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "domain": [
+    "dl",
+    "llm"
+   ],
+   "match": [],
+   "definition": {
+    "ko": "뒤집은 숫자를 배우면 바른 숫자 점수가 떨어진다(전체 미세조정 45.3%, LoRA 켬 47.3%)."
+   },
+   "family": "language"
+  },
+  {
+   "id": "lab:method/digit-mlp",
+   "type": "Method",
+   "label": {
+    "ko": "숫자 읽는 망 256-128-10 (ReLU)",
+    "en": "Digit reader 256-128-10"
+   },
+   "anchor": "#stage",
+   "level": 1,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "domain": [
+    "dl",
+    "llm"
+   ],
+   "match": [],
+   "definition": {
+    "ko": "16×16 손글씨 숫자를 읽는 은닉층 하나짜리 신경망."
+   },
+   "family": "nn-basics"
+  },
+  {
+   "id": "lab:method/adam",
+   "type": "Method",
+   "label": {
+    "ko": "Adam",
+    "en": "Adam optimizer"
+   },
+   "anchor": "#stage",
+   "level": 2,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "mentioned",
+   "domain": [
+    "dl",
+    "llm"
+   ],
+   "match": [],
+   "definition": {
+    "ko": "두 방법 모두 Adam(lr 0.009)으로 32장씩 1,200스텝 학습했다."
+   },
+   "family": "optimization"
+  },
+  {
+   "id": "lab:dataset/sklearn-digits",
+   "type": "Dataset",
+   "label": {
+    "ko": "손글씨 숫자 1,797장 (UCI, 8×8 → 16×16)",
+    "en": "UCI handwritten digits"
+   },
+   "anchor": "#stage",
+   "level": 1,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "domain": [
+    "dl",
+    "llm"
+   ],
+   "match": [],
+   "definition": {
+    "ko": "학습 1,347장, 시험 450장. 뒤집은 숫자는 180도 돌린 그림."
+   }
+  },
+  {
+   "id": "lab:metric/accuracy-flipped",
+   "type": "Metric",
+   "label": {
+    "ko": "뒤집은 숫자 정답률",
+    "en": "Accuracy on flipped digits"
+   },
+   "anchor": "#stage",
+   "level": 1,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "domain": [
+    "dl",
+    "llm"
+   ],
+   "match": [],
+   "definition": {
+    "ko": "처음 망 40.9%, 전체 미세조정 96.7%, LoRA rank 4 91.8%."
+   },
+   "family": "evaluation"
+  },
+  {
+   "id": "lab:sim/lora-3d",
+   "type": "Simulation",
+   "label": {
+    "ko": "B·A 곡면과 얼린 바닥 W (3D)",
+    "en": "3D view of W and B·A"
+   },
+   "anchor": "#stage",
+   "level": 2,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "domain": [
+    "dl",
+    "llm"
+   ],
+   "match": [],
+   "definition": {
+    "ko": "바닥은 얼린 W, 위 곡면은 학습이 끝난 A·B를 페이지 안에서 곱한 B·A(32×64 점)."
+   }
+  },
+  {
+   "id": "lab:sim/lora-rank-results",
+   "type": "Simulation",
+   "label": {
+    "ko": "rank별 점수 결과",
+    "en": "Score by rank"
+   },
+   "anchor": "#stage",
+   "level": 2,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "domain": [
+    "dl",
+    "llm"
+   ],
+   "match": [],
+   "definition": {
+    "ko": "rank를 키우면 학습하는 가중치와 점수가 함께 늘어나는 모습."
+   }
+  },
+  {
+   "id": "lab:work/hu2021lora",
+   "type": "Work",
+   "label": {
+    "ko": "LoRA: Low-Rank Adaptation of Large Language Models",
+    "en": "LoRA: Low-Rank Adaptation of Large Language Models"
+   },
+   "anchor": "#export",
+   "level": 2,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "mentioned",
+   "match": []
+  },
+  {
+   "id": "lab:claim/hu2021-lora",
+   "type": "Claim",
+   "label": {
+    "ko": "Hu 외(2021)는 큰 언어 모델을 낮은 계수 적응(LoRA)으로 미세조정하는 방법을 냈다",
+    "en": "Hu et al. (2021) introduced LoRA"
+   },
+   "anchor": "#stage",
+   "level": 3,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "domain": [
+    "dl",
+    "llm"
+   ],
+   "match": [],
+   "definition": {
+    "ko": "LoRA 논문의 제목과 방법."
+   },
+   "source": [
+    {
+     "ref": "hu2021lora",
+     "loc": ""
+    }
+   ]
+  }
+ ],
+ "edges": [
+  {
+   "s": "lab:method/lora",
+   "p": "lab:broader",
+   "o": "lab:topic/lora",
+   "anchor": "#stage",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:method/full-fine-tuning",
+   "p": "lab:broader",
+   "o": "lab:topic/transfer-learning",
+   "anchor": "#stage",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:concept/fine-tuning",
+   "p": "lab:broader",
+   "o": "lab:topic/transfer-learning",
+   "anchor": "#stage",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:concept/frozen-weights",
+   "p": "lab:broader",
+   "o": "lab:topic/lora",
+   "anchor": "#stage",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:concept/low-rank-matrix",
+   "p": "lab:broader",
+   "o": "lab:topic/matrix-decompositions",
+   "anchor": "#stage",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:concept/lora-rank",
+   "p": "lab:broader",
+   "o": "lab:topic/lora",
+   "anchor": "#stage",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:concept/adapter-switch",
+   "p": "lab:broader",
+   "o": "lab:topic/lora",
+   "anchor": "#stage",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:concept/catastrophic-forgetting",
+   "p": "lab:broader",
+   "o": "lab:topic/transfer-learning",
+   "anchor": "#stage",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:method/digit-mlp",
+   "p": "lab:broader",
+   "o": "lab:topic/mlp",
+   "anchor": "#stage",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:method/adam",
+   "p": "lab:broader",
+   "o": "lab:topic/momentum-adam",
+   "anchor": "#stage",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:concept/fine-tuning",
+   "p": "lab:prerequisiteOf",
+   "o": "lab:method/lora",
+   "anchor": "#stage",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:method/full-fine-tuning",
+   "p": "lab:partOf",
+   "o": "lab:concept/fine-tuning",
+   "anchor": "#stage",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:method/lora",
+   "p": "lab:partOf",
+   "o": "lab:concept/fine-tuning",
+   "anchor": "#stage",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:method/lora",
+   "p": "lab:contrastsWith",
+   "o": "lab:method/full-fine-tuning",
+   "anchor": "#stage",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:concept/frozen-weights",
+   "p": "lab:partOf",
+   "o": "lab:method/lora",
+   "anchor": "#stage",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:concept/low-rank-matrix",
+   "p": "lab:partOf",
+   "o": "lab:method/lora",
+   "anchor": "#stage",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:concept/lora-rank",
+   "p": "lab:partOf",
+   "o": "lab:concept/low-rank-matrix",
+   "anchor": "#stage",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:concept/adapter-switch",
+   "p": "lab:partOf",
+   "o": "lab:method/lora",
+   "anchor": "#stage",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:concept/fine-tuning",
+   "p": "lab:hasLimitation",
+   "o": "lab:concept/catastrophic-forgetting",
+   "anchor": "#stage",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:concept/catastrophic-forgetting",
+   "p": "lab:addressedBy",
+   "o": "lab:concept/adapter-switch",
+   "anchor": "#stage",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:method/lora",
+   "p": "lab:evaluatedBy",
+   "o": "lab:metric/accuracy-flipped",
+   "anchor": "#stage",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:method/full-fine-tuning",
+   "p": "lab:evaluatedBy",
+   "o": "lab:metric/accuracy-flipped",
+   "anchor": "#stage",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:method/lora",
+   "p": "lab:evaluatedOn",
+   "o": "lab:dataset/sklearn-digits",
+   "anchor": "#stage",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:method/digit-mlp",
+   "p": "lab:prerequisiteOf",
+   "o": "lab:concept/fine-tuning",
+   "anchor": "#stage",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:method/adam",
+   "p": "lab:demonstratedBy",
+   "o": "lab:sim/lora-rank-results",
+   "anchor": "#stage",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:concept/low-rank-matrix",
+   "p": "lab:demonstratedBy",
+   "o": "lab:sim/lora-3d",
+   "anchor": "#stage",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:concept/lora-rank",
+   "p": "lab:demonstratedBy",
+   "o": "lab:sim/lora-rank-results",
+   "anchor": "#stage",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:claim/hu2021-lora",
+   "p": "lab:supports",
+   "o": "lab:method/lora",
+   "anchor": "#stage",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:claim/hu2021-lora",
+   "p": "lab:assertedIn",
+   "o": "lab:work/hu2021lora",
+   "anchor": "#stage",
+   "confidence": "high"
+  }
+ ]
+}
